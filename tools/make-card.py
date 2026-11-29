@@ -15,7 +15,7 @@ IDS = ["holospec", "ledm", "led"]  # Spectrum, Meters, Wall
 FOCUS = {"holospec": 0.35, "ledm": 0.5, "led": 0.6}
 N = 72  # frames in the loop, 125 ms each (9 s, the same as the wave)
 S = 600
-BH = 100  # the bar on top
+BH = 126  # the bar on top
 PINK = (232, 53, 111)
 BG = (12, 11, 16)
 
@@ -49,7 +49,7 @@ def masks(W, H, n):
 
 H = S - BH
 MASKS = masks(S, H, len(IDS))
-F = font(34)
+F = font(54)  # about the size other Marketplace cards use
 FLOOR = H - 26  # where every style's drawing ends, so they line up along the bottom
 
 
@@ -104,13 +104,13 @@ for k in range(N):
     d = ImageDraw.Draw(card)
     d.rectangle((0, 0, S, BH), fill=PINK)
     # the icon: five bars, each bouncing a little at its own pace (loops cleanly)
-    base, bw, gap = BH // 2 + 22, 9, 5
-    for i, (hh, sp, ph) in enumerate(((30, 1, 0.1), (48, 2, 1.7), (36, 1, 3.1), (54, 1, 4.4), (24, 2, 2.2))):
+    base, bw, gap = BH // 2 + 30, 12, 7
+    for i, (hh, sp, ph) in enumerate(((40, 1, 0.1), (60, 2, 1.7), (47, 1, 3.1), (66, 1, 4.4), (33, 2, 2.2))):
         t = k / N * 2 * math.pi * 2  # two slow swings per loop
         h = hh * (0.4 + 0.6 * (0.5 + 0.5 * math.sin(t * sp + ph)))
-        x = 30 + i * (bw + gap)
+        x = 28 + i * (bw + gap)
         d.rounded_rectangle((x, base - h, x + bw, base), 3, fill=(255, 255, 255))
-    d.text((112, BH // 2 + 1), "Spicy Visualiser", fill=(255, 255, 255), font=F, anchor="lm")
+    d.text((138, BH // 2 + 1), "Spicy Visualiser", fill=(255, 255, 255), font=F, anchor="lm")
     frames.append(card)
 OUTS = 480  # saved size: the Marketplace shows cards small, and it keeps the file light
 small = [fr.resize((OUTS, OUTS), Image.LANCZOS) for fr in frames]
